@@ -27,9 +27,18 @@ export async function onRequest(context) {
     return context.next();
   }
 
-  // Web UI disabled: everything else (/, /login, /upload, /history/*, /proxy) -> 404.
-  // Only /files/* (public downloads/images) and /internal/* (key-auth) stay live.
-  return new Response("Not Found", { status: 404, headers: { "cache-control": "no-store" } });
+  // Web UI disabled: UI pages (GET /, GET /login, GET /upload, /history/*) -> 404.
+  // CM FLIX Admin auto-fill API stays live: its backend POSTs /login for the
+  // session cookie, then POST /upload (and GET /proxy for JAV posters).
+  // Those fall through to the login handler / cookie auth below, so they
+  // still require the site password — only the browser UI is hidden.
+  const isAdminApi =
+    (pathname === "/login" && request.method === "POST") ||
+    (pathname === "/upload" && request.method === "POST") ||
+    (pathname === "/proxy" && request.method === "GET");
+  if (!isAdminApi) {
+    return new Response("Not Found", { status: 404, headers: { "cache-control": "no-store" } });
+  }
 
   /*
    * Login page
