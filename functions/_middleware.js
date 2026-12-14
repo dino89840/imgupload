@@ -23,7 +23,7 @@ export async function onRequest(context) {
    * functions/internal/upload.js ထဲမှာ
    * IMPORT_API_KEY ဖြင့် သီးခြားစစ်ပါမယ်။
    */
-  if (pathname === "/internal/upload" || pathname === "/internal/apk-upload") {
+  if (pathname === "/internal/upload" || pathname === "/internal/apk-upload" || pathname === "/internal/stats") {
     return context.next();
   }
 
