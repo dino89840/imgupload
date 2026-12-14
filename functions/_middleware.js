@@ -27,6 +27,10 @@ export async function onRequest(context) {
     return context.next();
   }
 
+  // Web UI disabled: everything else (/, /login, /upload, /history/*, /proxy) -> 404.
+  // Only /files/* (public downloads/images) and /internal/* (key-auth) stay live.
+  return new Response("Not Found", { status: 404, headers: { "cache-control": "no-store" } });
+
   /*
    * Login page
    */
